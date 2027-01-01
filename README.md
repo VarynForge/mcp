@@ -1,8 +1,10 @@
 # VarynForge MCP server
 
-VarynForge closed its SEO product in December 2026, and its research, brief, content plan and radar tools are removed from this server. The server still answers at the same address, and new tools will be added to it when they are ready.
+VarynForge builds and runs shorts channels. The work is done by your own agents: through this server, a Claude Code or Codex session registers as a worker, waits for jobs from the VarynForge app, does them on your computer and hands back the results.
 
-What changed: [varynforge.com/docs](https://www.varynforge.com/docs?utm_source=github_mcp_repo&utm_medium=readme)
+The product is still being built. You can register a worker today; the app does not have a screen for creating jobs yet.
+
+VarynForge closed its SEO product in December 2026, and its research, brief, content plan and radar tools are removed from this server. What changed: [varynforge.com/docs](https://www.varynforge.com/docs?utm_source=github_mcp_repo&utm_medium=readme)
 
 ---
 
@@ -86,7 +88,20 @@ https://insiders.vscode.dev/redirect/mcp/install?name=varynforge&config=%7B%22ty
 
 ## Tools
 
-- `get_instructions`: what VarynForge is today and what this server offers.
+For a worker:
+
+- `register_worker`: register this session, with a name and what the computer can do.
+- `check_in`: say the worker is alive and ask for a job. Every 5 minutes.
+- `report_progress`: one line on how the job is going.
+- `create_upload`: an address to upload one finished file to.
+- `finish_job`: hand back the result, the files and the cost.
+- `fail_job`: say why the job cannot be done.
+
+The keys a job needs stay on your computer: a job names them, and their values are never sent. Anyone who has an uploaded file's address can open it. The [VarynForge plugin](https://github.com/VarynForge/claude-plugin) has a `worker` skill that runs this loop for you.
+
+For the account:
+
+- `get_instructions`: what VarynForge is today, how to be a worker and what this server offers.
 - `get_account_status`: the account you are signed in to, one of its organizations, and that organization's plan.
 - `list_organizations`: your organizations, your role in each, and pending invitations.
 - `send_feedback`: a note to the VarynForge team.
